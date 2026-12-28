@@ -1,37 +1,43 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <script type="text/javascript" src="https://checkout.razorpay.com/v1/razorpay.js"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Razorpay Custom Checkout Test</title>
+  <script src="https://checkout.razorpay.com/v1/razorpay.js"></script>
 </head>
 <body>
-     <button id="rzp-button1">Pay</button>
-     
+  <button id="rzp-button1" type="button">Pay</button>
 
-    <script>
-      var razorpay = new Razorpay({
-  key: 'rzp_test_T5MHDcKxWS3sZn',
-    // logo, displayed in the popup
-  image: 'https://i.imgur.com/n5tjHFD.jpg',
-});
-var paymentData = {
-    amount: 100, //pass in paise (amount: 100000 equals ₹1000)
-    method: 'upi',
-    contact: '9000090000',  // customer's mobile number
-    email: 'gaurav.kumar@example.com',  //customer's email address
-    // order_id: 'order_00000000000001' //.. and other payment parameters, as usual
-  };
-  razorpay.createPayment(paymentData, { app: 'google_pay'});
-   razorpay.on('payment.success', function(response) {
-   // response.razorpay_payment_id
-   // response.razorpay_order_id
-  });
-  razorpay.on('payment.error', function(error) {
-   // display error to customer
-  });
+  <script>
+    const razorpay = new Razorpay({
+      key: "rzp_test_T5MHDcKxWS3sZn",
+      image: "https://i.imgur.com/n5tjHFD.jpg"
+    });
 
-    </script>
+    razorpay.on("payment.success", function (response) {
+      console.log("Success:", response);
+      // Verify razorpay_payment_id, razorpay_order_id, and razorpay_signature on your backend
+    });
+
+    razorpay.on("payment.error", function (error) {
+      console.error("Error:", error);
+    });
+
+    document.getElementById("rzp-button1").addEventListener("click", function () {
+      const paymentData = {
+        amount: 100000, // in paise (₹1000)
+        currency: "INR",
+        order_id: "order_YOUR_REAL_ORDER_ID",
+        method: "upi",
+        "_[flow]": "intent",
+        app: "phonepe",
+        contact: "9000090000",
+        email: "gaurav.kumar@example.com"
+      };
+
+      razorpay.createPayment(paymentData);
+    });
+  </script>
 </body>
 </html>
