@@ -1,43 +1,59 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <title>Pay</title>
+    <meta charset="UTF-8">
+    <title>PhonePe Payment</title>
 </head>
 <body>
-  <button id="pay">Pay now</button>
 
-  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
-  <script>
-    var razorpay = new Razorpay({  key: 'rzp_test_T5MHDcKxWS3sZn' });
+    <button id="pay">Pay Now</button>
 
-    var data = {
-      amount: 1000, // in currency subunits. 
-      currency: "INR", // 
-      email: 'test@gmail.com',
-      contact: '9701798308',
-      notes: {
-        address: 'Ground Floor, SJR Cyber, Laskar Hosur Road, Bengaluru',
-      },
-      method: 'upi'
-    };
+    <script src="https://checkout.razorpay.com/v1/razorpay.js"></script>
 
-    document.getElementById("pay").addEventListener('click', function () {
-      // has to be placed within user initiated context, such as click, in order for popup to open.
-      razorpay.createPayment(data, { app: 'phonepe'});
+    <script>
+        var razorpay = new Razorpay({
+            key: 'rzp_test_T5MHDcKxWS3sZn'
+        });
 
-      razorpay.on('payment.success', function (resp) {
-        alert(resp.razorpay_payment_id);
-        alert(resp.razorpay_order_id);
-        alert(resp.razorpay_signature);
-      }); // will pass payment ID, order ID, and Razorpay signature to success handler.
+        var data = {
+            amount: 1000, // ₹10 in paise
+            currency: "INR",
+            email: "test@gmail.com",
+            contact: "9701798308",
+            // order_id: "YOUR_ORDER_ID",
+            notes: {
+                address: "Ground Floor, SJR Cyber, Laskar Hosur Road, Bengaluru"
+            },
+            method: "upi"
+        };
 
-      razorpay.on('payment.error', function (resp) {
-        alert(resp.error.description);
-      }); // will pass error object to error handler
+        // Register events once
+        razorpay.on('payment.success', function(resp) {
+            console.log("Payment Successful");
+            console.log("Payment ID:", resp.razorpay_payment_id);
+            console.log("Order ID:", resp.razorpay_order_id);
+            console.log("Signature:", resp.razorpay_signature);
 
-    });
+            alert("Payment Successful!");
+        });
 
-  </script>
+        razorpay.on('payment.error', function(resp) {
+            console.log("Payment Failed:", resp.error);
+
+            alert(resp.error.description);
+        });
+
+        document.getElementById("pay").addEventListener('click', function() {
+
+            // Initiate PhonePe UPI Intent
+            razorpay.createPayment(data, {
+                app: 'phonepe'
+            });
+
+        });
+
+    </script>
+
 </body>
 </html>
