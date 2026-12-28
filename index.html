@@ -4,32 +4,34 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+    <script type="text/javascript" src="https://checkout.razorpay.com/v1/razorpay.js"></script>
 </head>
 <body>
-    <form method="POST" action="https://api.razorpay.com/v1/checkout/embedded">
-  <input type="hidden" name="key_id" value="rzp_test_T5MHDcKxWS3sZn"/>
-  <input type="hidden" name="amount" value="fhkjf"/>
-  <input type="hidden" name="currency" value="INR"/>
- <!-- <input type="hidden" name="order_id" value="order_TnHXP07WHdyw0j"/> -->
-<!--   <input type="hidden" name="name" value="Apex"/> -->
-  <input type="hidden" name="description" value="expected"/>
-  <input type="hidden" name="image" value="https://cdn.razorpay.com/logos/BUVwvgaqVByGp2_large.jpg"/>
-  <input type="hidden" name="prefill[name]" value="Gaurav Kumar"/>
-  <input type="hidden" name="prefill[contact]" value="9123456780"/>
-  <input type="hidden" name="prefill[email]" value="gaurav.kumar@example.com"/>
-  <input type="hidden" name="notes[shipping address]" value="Demo, for MP state of mining - 110001"/>
-  <input type="hidden" name="callback_url" value="https://www.google.com/"/>
-<!-- <input type="hidden" name="config[display][hide][0][method]" value="upi"/>
-<input type="hidden" name="config[display][blocks][upi_apps][name]" value="Pay via UPI Apps"/>
-<input type="hidden" name="config[display][blocks][upi_apps][instruments][0][method]" value="upi"/>
-<input type="hidden" name="config[display][blocks][upi_apps][instruments][0][flows][0]" value="intent"/>
-<input type="hidden" name="config[display][blocks][upi_apps][instruments][0][apps][0]" value="phonepe"/>
-<input type="hidden" name="config[display][blocks][upi_apps][instruments][0][apps][1]" value="bhim"/>
-<input type="hidden" name="config[display][sequence][0]" value="block.upi_apps"/>
-<input type="hidden" name="config[display][preferences][show_default_blocks]" value="true"/> -->
-  <!-- <input type="hidden" name="cancel_url" value="https://example.com/payment-cancel"/> -->
-  <button>Submit</button>
-</form>
-    
+     <button id="rzp-button1">Pay</button>
+     
+
+    <script>
+      var razorpay = new Razorpay({
+  key: 'rzp_test_T5MHDcKxWS3sZn',
+    // logo, displayed in the popup
+  image: 'https://i.imgur.com/n5tjHFD.jpg',
+});
+var paymentData = {
+    amount: 100, //pass in paise (amount: 100000 equals ₹1000)
+    method: 'upi',
+    contact: '9000090000',  // customer's mobile number
+    email: 'gaurav.kumar@example.com',  //customer's email address
+    // order_id: 'order_00000000000001' //.. and other payment parameters, as usual
+  };
+  razorpay.createPayment(paymentData, { app: 'google_pay'});
+   razorpay.on('payment.success', function(response) {
+   // response.razorpay_payment_id
+   // response.razorpay_order_id
+  });
+  razorpay.on('payment.error', function(error) {
+   // display error to customer
+  });
+
+    </script>
 </body>
 </html>
