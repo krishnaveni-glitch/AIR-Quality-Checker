@@ -9,34 +9,34 @@
 
   <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
   <script>
+    var razorpay = new Razorpay({  key: 'rzp_test_T5MHDcKxWS3sZn' });
 
     var data = {
-  amount: 1000, // in currency subunits. 
-  currency: "INR",// 
-  email: 'test@gmail.com',
-  contact: '9701798308',
-  notes: {
-    address: 'Ground Floor, SJR Cyber, Laskar Hosur Road, Bengaluru',
-  },
-  // order_id: 'order_CuEzONfnOI86Ab',// Replace with Order ID generated in Step 1.1
-  method: 'upi',
-};
+      amount: 1000, // in currency subunits. 
+      currency: "INR", // 
+      email: 'test@gmail.com',
+      contact: '9701798308',
+      notes: {
+        address: 'Ground Floor, SJR Cyber, Laskar Hosur Road, Bengaluru',
+      },
+      method: 'upi'
+    };
 
+    document.getElementById("pay").addEventListener('click', function () {
+      // has to be placed within user initiated context, such as click, in order for popup to open.
+      razorpay.createPayment(data, { app: 'phonepe'});
 
+      razorpay.on('payment.success', function (resp) {
+        alert(resp.razorpay_payment_id);
+        alert(resp.razorpay_order_id);
+        alert(resp.razorpay_signature);
+      }); // will pass payment ID, order ID, and Razorpay signature to success handler.
 
-    var btn = document.querySelector('#btn');
-btn.addEventListener('click', function(){
-  // has to be placed within user initiated context, such as click, in order for popup to open.
-  razorpay.createPayment(data, { app: 'phonepe'});
+      razorpay.on('payment.error', function (resp) {
+        alert(resp.error.description);
+      }); // will pass error object to error handler
 
-  razorpay.on('payment.success', function(resp) {
-    alert(resp.razorpay_payment_id),
-    alert(resp.razorpay_order_id),
-    alert(resp.razorpay_signature)}); // will pass payment ID, order ID, and Razorpay signature to success handler.
-
-  razorpay.on('payment.error', function(resp){alert(resp.error.description)}); // will pass error object to error handler
-
-})
+    });
 
   </script>
 </body>
