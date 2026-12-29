@@ -3,57 +3,84 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>PhonePe Payment</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href = "./Air Quality.css">
+
+    <title>Air Quality</title>
 </head>
 <body>
-
-    <button id="pay">Pay Now</button>
-
-    <script src="https://checkout.razorpay.com/v1/razorpay.js"></script>
-
     <script>
-        var razorpay = new Razorpay({
-            key: 'rzp_test_T5MHDcKxWS3sZn'
-        });
-
-        var data = {
-            amount: 1000, // ₹10 in paise
-            currency: "INR",
-            email: "test@gmail.com",
-            contact: "9701798308",
-            // order_id: "YOUR_ORDER_ID",
-            notes: {
-                address: "Ground Floor, SJR Cyber, Laskar Hosur Road, Bengaluru"
-            },
-            method: "upi"
-        };
-
-        // Register events once
-        razorpay.on('payment.success', function(resp) {
-            console.log("Payment Successful");
-            console.log("Payment ID:", resp.razorpay_payment_id);
-            console.log("Order ID:", resp.razorpay_order_id);
-            console.log("Signature:", resp.razorpay_signature);
-
-            alert("Payment Successful!");
-        });
-
-        razorpay.on('payment.error', function(resp) {
-            console.log("Payment Failed:", resp.error);
-
-            alert(resp.error.description);
-        });
-
-        document.getElementById("pay").addEventListener('click', function() {
-
-            // Initiate PhonePe UPI Intent
-            razorpay.createPayment(data, {
-                app: 'gpay'
-            });
-
-        });
-
+        var count = 0;
     </script>
 
+    <button id="rzp-button1">Pay</button>
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script>
+var options = {
+    "key": "rzp_test_U81ogwq7Fkw4UD", // Enter the Key ID generated from the Dashboard
+    "amount": "100", // Amount is in currency subunits. 
+    "currency": "INR",
+    // "order_id": "order_UAel5R6MlCbqlg",
+    // "name": "Test", //your business name
+    "description": "Test Transaction",
+    // "retry": false, 
+    // "order_id": "order_TpqKOfcRD8m7B2", // This is a sample Order ID. Pass the `id` obtained in the response of Step 1
+    "callback_url": "https://play.svix.com/view/e_pptenDi7o0dUtZ3Gtcox987wtaJ/3IDSwsUnGbsENLpP71mkE2MREsN", 
+    config: {
+                display: {
+                    blocks: {
+                        upiid: {
+                            name: "Pay with UPI ID",
+                            instruments: [
+                                {
+                                    method: "upi",
+                                    flows: ["collect"]
+                                }
+                            ]
+                        },
+
+                        card: {
+                            name: "Cards",
+                            instruments: [
+                                {
+                                    method: "card"
+                                }
+                            ]
+                        },
+
+                        netbanking: {
+                            name: "Netbanking",
+                            instruments: [
+                                {
+                                    method: "netbanking"
+                                }
+                            ]
+                        }
+                    },
+
+                    sequence: [
+                        "block.upiid",
+                        "block.card",
+                        "block.netbanking"
+                    ],
+
+                    preferences: {
+                        show_default_blocks: false
+                    }
+                }
+            }
+};
+
+var rzp1 = new Razorpay(options);
+document.getElementById('rzp-button1').onclick = function(e){
+    rzp1.open();
+    e.preventDefault();
+}
+</script>
+
+    </div>
+    <script src = "Air Quality.js"> </script>
+
+    
 </body>
 </html>
